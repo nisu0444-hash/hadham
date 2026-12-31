@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123f30">
-<meta name="description" content="hadham - القرآن الكريم والأدعية والأذكار بثلاث لغات">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f30"><meta name="description" content="hadham - القرآن الكريم والأدعية والأذكار بثلاث لغات">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>hadham | القرآن والأدعية</title>
 <style>
 :root{--green:#123f30;--green2:#1e5943;--gold:#e7c56b;--cream:#f7f5ed;--ink:#1d2b25;--muted:#6d786f;--card:#fff;--line:#e7e8df}
@@ -23,89 +20,65 @@ button.primary{background:var(--green);color:white;border:0;border-radius:12px;p
 .dua{padding:13px 0;border-bottom:1px solid var(--line)}.dua .arabic{font-size:22px}.dua h4{margin:0 0 6px;color:var(--green)}.dua p{line-height:1.65;margin:5px 0}
 input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
 .hidden{display:none!important}.counter{text-align:center;padding:18px}.count{font-size:54px;color:var(--green);font-weight:700;margin:15px}.big-round{width:145px;height:145px;border-radius:50%;background:var(--green);color:var(--gold);border:7px solid #e6d39a;font-size:27px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}.audio-box{background:#f4f7f2;border:1px solid #dce7dc;border-radius:14px;padding:13px;margin:14px 0}.audio-box h4{margin:0 0 8px;color:var(--green)}audio{width:100%}
 @media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style>
-</head>
+</style></head>
 <body>
-<header>
- <div class="top">
-  <div class="brand"><img src="icon.svg" alt=""><div><h1>hadham</h1><p id="tagline">القرآن الكريم والأدعية</p></div></div>
-  <select id="language" aria-label="Language"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option></select>
- </div>
- <div class="hero"><h2 id="welcome">نورٌ يرافق قلبك كل يوم</h2><p id="subtitle">القرآن الكريم • الأذكار • الأدعية</p></div>
-</header>
+<header><div class="top"><div class="brand"><img src="icon.svg" alt=""><div><h1>hadham</h1><p id="tagline">القرآن الكريم والأدعية</p></div></div>
+<select id="language" aria-label="Language"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option></select></div>
+<div class="hero"><h2 id="welcome">نورٌ يرافق قلبك كل يوم</h2><p id="subtitle">القرآن الكريم • الأذكار • الأدعية</p></div></header>
 <main>
-<section id="home">
- <div class="grid">
-  <button class="tile" onclick="show('quran')"><span class="emoji">📖</span><strong data-t="quran">القرآن الكريم</strong></button>
-  <button class="tile" onclick="show('duas')"><span class="emoji">🤲</span><strong data-t="duas">الأدعية</strong></button>
-  <button class="tile" onclick="show('adhkar')"><span class="emoji">🌅</span><strong data-t="adhkar">الأذكار</strong></button>
-  <button class="tile" onclick="show('tasbih')"><span class="emoji">📿</span><strong data-t="tasbih">المسبحة</strong></button>
- </div>
- <div class="panel">
-  <h3 data-t="daily">وردك اليومي</h3>
-  <p class="arabic">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
-  <p class="muted" data-t="dailySource">سورة الرعد، الآية 28</p>
- </div>
- <div class="panel">
-  <h3 data-t="prayer">مواقيت الصلاة</h3>
-  <p class="muted" id="prayerStatus" data-t="prayerHint">اسمحي بتحديد موقعك لمعرفة مواقيت الصلاة.</p>
-  <button class="primary" onclick="getPrayerTimes()" data-t="locate">تحديد موقعي</button>
-  <div id="prayerTimes"></div>
- </div>
-</section>
-<section id="quran" class="hidden">
- <div class="row"><h3 data-t="quran">القرآن الكريم</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div>
- <p class="muted" data-t="quranNote">النص القرآني يُحمّل من خدمة القرآن الرقمية. يلزم اتصال بالإنترنت.</p>
- <div id="surahList" class="surah-list"><p class="muted">جاري تحميل السور...</p></div>
- <div id="reader" class="hidden">
-  <div class="row"><h3 id="surahTitle"></h3><button class="secondary" onclick="backToSurahs()" data-t="allSurahs">كل السور</button></div>
-  <div id="ayahs"></div>
- </div>
-</section>
-<section id="duas" class="hidden">
- <div class="row"><h3 data-t="duas">الأدعية</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div>
- <div id="duaList"></div>
-</section>
-<section id="adhkar" class="hidden">
- <div class="row"><h3 data-t="adhkar">الأذكار</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div>
- <div id="adhkarList"></div>
-</section>
-<section id="tasbih" class="hidden">
- <div class="row"><h3 data-t="tasbih">المسبحة الإلكترونية</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div>
- <div class="panel counter"><div id="tasbihPhrase" class="arabic">سُبْحَانَ اللَّهِ</div><div class="count" id="count">0</div><button class="big-round" onclick="increment()">سبّح</button><p><button class="secondary" onclick="resetCount()" data-t="reset">تصفير</button></p></div>
-</section>
-</main>
-<footer>hadham · <span id="footerText">نسأل الله القبول</span></footer>
+<section id="home"><div class="grid">
+<button class="tile" onclick="show('quran')"><span class="emoji">📖</span><strong data-t="quran">القرآن الكريم</strong></button>
+<button class="tile" onclick="show('duas')"><span class="emoji">🤲</span><strong data-t="duas">الأدعية</strong></button>
+<button class="tile" onclick="show('adhkar')"><span class="emoji">🌅</span><strong data-t="adhkar">الأذكار</strong></button>
+<button class="tile" onclick="show('tasbih')"><span class="emoji">📿</span><strong data-t="tasbih">المسبحة</strong></button></div>
+<div class="panel"><h3 data-t="daily">وردك اليومي</h3><p class="arabic">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p><p class="muted" data-t="dailySource">سورة الرعد، الآية 28</p></div>
+<div class="panel"><h3 data-t="prayer">مواقيت الصلاة</h3><p class="muted" id="prayerStatus" data-t="prayerHint">اسمحي بتحديد موقعك لمعرفة مواقيت الصلاة.</p><button class="primary" onclick="getPrayerTimes()" data-t="locate">تحديد موقعي</button><div id="prayerTimes"></div></div></section>
+<section id="quran" class="hidden"><div class="row"><h3 data-t="quran">القرآن الكريم</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div>
+<p class="muted" data-t="quranNote">النص القرآني يُحمّل من خدمة القرآن الرقمية. يلزم اتصال بالإنترنت.</p>
+<div id="surahList" class="surah-list"><p class="muted">جاري تحميل السور...</p></div>
+<div id="reader" class="hidden"><div class="row"><h3 id="surahTitle"></h3><button class="secondary" onclick="backToSurahs()" data-t="allSurahs">كل السور</button></div>
+<div class="audio-box"><h4 id="audioHeading">🎧 Recitación de Mishary Rashid Alafasy</h4><audio id="quranAudio" controls preload="none"></audio><p id="audioStatus" class="muted">Selecciona una sura para escucharla.</p></div>
+<div id="ayahs"></div></div></section>
+<section id="duas" class="hidden"><div class="row"><h3 data-t="duas">الأدعية</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div><div id="duaList"></div></section>
+<section id="adhkar" class="hidden"><div class="row"><h3 data-t="adhkar">الأذكار</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div><div id="adhkarList"></div></section>
+<section id="tasbih" class="hidden"><div class="row"><h3 data-t="tasbih">المسبحة الإلكترونية</h3><button class="secondary" onclick="show('home')" data-t="back">رجوع</button></div><div class="panel counter"><div id="tasbihPhrase" class="arabic">سُبْحَانَ اللَّهِ</div><div class="count" id="count">0</div><button class="big-round" onclick="increment()">سبّح</button><p><button class="secondary" onclick="resetCount()" data-t="reset">تصفير</button></p></div></section>
+</main><footer>hadham · <span id="footerText">نسأل الله القبول</span></footer>
 <script>
 const T={
- ar:{tag:"القرآن الكريم والأدعية",welcome:"نورٌ يرافق قلبك كل يوم",sub:"القرآن الكريم • الأذكار • الأدعية",quran:"القرآن الكريم",duas:"الأدعية",adhkar:"الأذكار",tasbih:"المسبحة",daily:"وردك اليومي",dailySource:"سورة الرعد، الآية 28",prayer:"مواقيت الصلاة",prayerHint:"اسمحي بتحديد موقعك لمعرفة مواقيت الصلاة.",locate:"تحديد موقعي",back:"رجوع",quranNote:"النص القرآني يُحمّل من خدمة القرآن الرقمية. يلزم اتصال بالإنترنت.",allSurahs:"كل السور",reset:"تصفير",footer:"نسأل الله القبول",loading:"جاري التحميل...",error:"تعذر التحميل. تحققي من اتصال الإنترنت.",fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء",morning:"أذكار الصباح",evening:"أذكار المساء",dua1:"دعاء الاستفتاح بالخير",dua2:"دعاء طلب العلم",dua3:"دعاء الكرب",dua4:"دعاء الوالدين",dua5:"دعاء المغفرة"},
- es:{tag:"Corán y súplicas",welcome:"Una luz que acompaña tu corazón cada día",sub:"Corán • Recuerdos • Súplicas",quran:"El Noble Corán",duas:"Súplicas",adhkar:"Adhkar",tasbih:"Tasbih",daily:"Tu lectura diaria",dailySource:"Sura Ar-Ra'd, aleya 28",prayer:"Horarios de oración",prayerHint:"Permite la ubicación para consultar los horarios.",locate:"Detectar mi ubicación",back:"Volver",quranNote:"El texto coránico se carga desde un servicio digital. Se necesita internet.",allSurahs:"Todas las suras",reset:"Reiniciar",footer:"Que Allah lo acepte",loading:"Cargando...",error:"No se pudo cargar. Comprueba internet.",fajr:"Fajr",sunrise:"Amanecer",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",morning:"Adhkar de la mañana",evening:"Adhkar de la tarde",dua1:"Súplica para el bien",dua2:"Súplica por conocimiento",dua3:"Súplica en la angustia",dua4:"Súplica por los padres",dua5:"Súplica de perdón"},
- fr:{tag:"Coran et invocations",welcome:"Une lumière qui accompagne votre cœur chaque jour",sub:"Coran • Évocations • Invocations",quran:"Le Noble Coran",duas:"Invocations",adhkar:"Évocations",tasbih:"Chapelet",daily:"Votre lecture du jour",dailySource:"Sourate Ar-Ra'd, verset 28",prayer:"Heures de prière",prayerHint:"Autorisez la localisation pour consulter les horaires.",locate:"Détecter ma position",back:"Retour",quranNote:"Le texte coranique est chargé depuis un service numérique. Internet est nécessaire.",allSurahs:"Toutes les sourates",reset:"Réinitialiser",footer:"Qu’Allah l’accepte",loading:"Chargement...",error:"Chargement impossible. Vérifiez Internet.",fajr:"Fajr",sunrise:"Lever du soleil",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",morning:"Évocations du matin",evening:"Évocations du soir",dua1:"Invocation pour le bien",dua2:"Invocation pour le savoir",dua3:"Invocation dans la détresse",dua4:"Invocation pour les parents",dua5:"Invocation de pardon"}
-};
-let lang="ar",surahs=[];
-const duas=[
-["dua1","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","اللهم إني أسألك الهدى والتقى والعفاف والغنى","O Allah, je Te demande la guidée, la piété, la chasteté et la suffisance.","Oh Allah, te pido guía, piedad, castidad y suficiencia."],
+ar:{tag:"القرآن الكريم والأدعية",welcome:"نورٌ يرافق قلبك كل يوم",sub:"القرآن الكريم • الأذكار • الأدعية",quran:"القرآن الكريم",duas:"الأدعية",adhkar:"الأذكار",tasbih:"المسبحة",daily:"وردك اليومي",dailySource:"سورة الرعد، الآية 28",prayer:"مواقيت الصلاة",prayerHint:"اسمحي بتحديد موقعك لمعرفة مواقيت الصلاة.",locate:"تحديد موقعي",back:"رجوع",quranNote:"النص القرآني يُحمّل من خدمة القرآن الرقمية. يلزم اتصال بالإنترنت.",allSurahs:"كل السور",reset:"تصفير",footer:"نسأل الله القبول",loading:"جاري التحميل...",error:"تعذر التحميل. تحققي من اتصال الإنترنت.",fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء",morning:"أذكار الصباح",evening:"أذكار المساء",dua1:"دعاء الاستفتاح بالخير",dua2:"دعاء طلب العلم",dua3:"دعاء الكرب",dua4:"دعاء الوالدين",dua5:"دعاء المغفرة"},
+es:{tag:"Corán y súplicas",welcome:"Una luz que acompaña tu corazón cada día",sub:"Corán • Recuerdos • Súplicas",quran:"El Noble Corán",duas:"Súplicas",adhkar:"Adhkar",tasbih:"Tasbih",daily:"Tu lectura diaria",dailySource:"Sura Ar-Ra'd, aleya 28",prayer:"Horarios de oración",prayerHint:"Permite la ubicación para consultar los horarios.",locate:"Detectar mi ubicación",back:"Volver",quranNote:"El texto coránico se carga desde un servicio digital. Se necesita internet.",allSurahs:"Todas las suras",reset:"Reiniciar",footer:"Que Allah lo acepte",loading:"Cargando...",error:"No se pudo cargar. Comprueba internet.",fajr:"Fajr",sunrise:"Amanecer",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",morning:"Adhkar de la mañana",evening:"Adhkar de la tarde",dua1:"Súplica para el bien",dua2:"Súplica por conocimiento",dua3:"Súplica en la angustia",dua4:"Súplica por los padres",dua5:"Súplica de perdón"},
+fr:{tag:"Coran et invocations",welcome:"Une lumière qui accompagne votre cœur chaque jour",sub:"Coran • Évocations • Invocations",quran:"Le Noble Coran",duas:"Invocations",adhkar:"Évocations",tasbih:"Chapelet",daily:"Votre lecture du jour",dailySource:"Sourate Ar-Ra'd, verset 28",prayer:"Heures de prière",prayerHint:"Autorisez la localisation pour consulter les horaires.",locate:"Détecter ma position",back:"Retour",quranNote:"Le texte coranique est chargé depuis un service numérique. Internet est nécessaire.",allSurahs:"Toutes les sourates",reset:"Réinitialiser",footer:"Qu’Allah l’accepte",loading:"Chargement...",error:"Chargement impossible. Vérifiez Internet.",fajr:"Fajr",sunrise:"Lever du soleil",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",morning:"Évocations du matin",evening:"Évocations du soir",dua1:"Invocation pour le bien",dua2:"Invocation pour le savoir",dua3:"Invocation dans la détresse",dua4:"Invocation pour les parents",dua5:"Invocation de pardon"}};
+let lang="ar",surahs=[];const duas=[
+["dua1","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","اللهم إني أسألك الهدى والتقى والعفاف والغنى","Seigneur, je Te demande la guidée, la piété, la chasteté et la suffisance.","Oh Allah, te pido guía, piedad, castidad y suficiencia."],
 ["dua2","رَبِّ زِدْنِي عِلْمًا","رَبِّ زِدْنِي عِلْمًا","Seigneur, augmente-moi en savoir.","Señor mío, aumenta mi conocimiento."],
-["dua3","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","Nulle divinité en dehors de Toi. Gloire à Toi ! J’ai été du nombre des injustes.","No hay divinidad excepto Tú. ¡Gloria a Ti! He sido de los injustos."],
-["dua4","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Seigneur, fais-leur miséricorde comme ils m’ont élevé tout petit.","Señor mío, ten misericordia de ellos como me criaron cuando era pequeño."],
-["dua5","رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا","رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا","Seigneur, pardonne-nous nos péchés et nos excès dans nos affaires.","Señor nuestro, perdona nuestros pecados y nuestros excesos."]
-];
-const adhkar=[["morning","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ","أصبحنا وأصبح الملك لله"],["evening","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ","أمسينا وأمسى الملك لله"],["morning","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","سبحان الله وبحمده"],["evening","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","أستغفر الله وأتوب إليه"]];
+["dua3","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","Nulle divinité en dehors de Toi. Gloire à Toi !","No hay divinidad excepto Tú. ¡Gloria a Ti!"],
+["dua4","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Seigneur, fais-leur miséricorde.","Señor mío, ten misericordia de ellos."],
+["dua5","رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا","رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا","Seigneur, pardonne-nous nos péchés.","Señor nuestro, perdona nuestros pecados."]];
+const adhkar=[["morning","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ"],["evening","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ"],["morning","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ"],["evening","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ"]];
 function tr(k){return T[lang][k]||k}
 function show(id){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="quran"&&!surahs.length)loadSurahs();if(id==="duas")renderDuas();if(id==="adhkar")renderAdhkar();window.scrollTo(0,0)}
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.getElementById("tagline").textContent=tr("tag");document.getElementById("welcome").textContent=tr("welcome");document.getElementById("subtitle").textContent=tr("sub");document.getElementById("footerText").textContent=tr("footer");document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));if(surahs.length)renderSurahs();renderDuas();renderAdhkar()}
 document.getElementById("language").addEventListener("change",e=>{lang=e.target.value;applyLang()});
-async function loadSurahs(){const el=document.getElementById("surahList");el.innerHTML='<p class="muted">'+tr("loading")+'</p>';try{let r=await fetch("https://api.alquran.cloud/v1/surah");let j=await r.json();if(j.code!==200)throw Error();surahs=j.data;renderSurahs()}catch(e){el.textContent=tr("error")}}
-function renderSurahs(){const el=document.getElementById("surahList");el.innerHTML="";surahs.forEach(s=>{let b=document.createElement("button");b.className="surah";b.innerHTML='<span><b>'+s.number+'. '+s.name+'</b><br><small class="muted">'+s.englishName+' · '+s.numberOfAyahs+' آية</small></span><span>'+s.revelationType+'</span>';b.onclick=()=>loadSurah(s.number);el.appendChild(b)})}
-async function loadSurah(n){const reader=document.getElementById("reader"),list=document.getElementById("surahList");reader.classList.remove("hidden");list.classList.add("hidden");document.getElementById("ayahs").innerHTML='<p>'+tr("loading")+'</p>';try{let edition=lang==="ar"?"quran-uthmani":lang==="es"?"es.cortes":"fr.hamidullah";let [a,b]=await Promise.all([fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`).then(x=>x.json()),lang==="ar"?Promise.resolve(null):fetch(`https://api.alquran.cloud/v1/surah/${n}/${edition}`).then(x=>x.json())]);let s=a.data;document.getElementById("surahTitle").textContent=s.name+" · "+s.englishName;document.getElementById("ayahs").innerHTML=s.ayahs.map((v,i)=>'<article class="ayah"><div class="arabic">'+v.text+' <span class="number">۞ '+v.numberInSurah+'</span></div>'+(b?'<div class="translation">'+b.data.ayahs[i].text+'</div>':'')+'</article>').join("");}catch(e){document.getElementById("ayahs").textContent=tr("error")}}
-function backToSurahs(){document.getElementById("reader").classList.add("hidden");document.getElementById("surahList").classList.remove("hidden")}
-function renderDuas(){let el=document.getElementById("duaList");el.innerHTML=duas.map(d=>'<article class="dua"><h4>'+tr(d[0])+'</h4><div class="arabic">'+d[1]+'</div><p>'+ (lang==="ar"?d[2]:lang==="es"?d[4]:d[3])+'</p></article>').join("")}
-function renderAdhkar(){let el=document.getElementById("adhkarList");el.innerHTML=adhkar.map(d=>'<article class="dua"><h4>'+tr(d[0])+'</h4><div class="arabic">'+d[1]+'</div></article>').join("")}
+async function loadSurahs(){const list=document.getElementById("surahList");list.innerHTML='<p class="muted">'+tr("loading")+'</p>';try{const j=await fetch("https://api.alquran.cloud/v1/surah").then(r=>r.json());if(j.code!==200)throw Error();surahs=j.data;renderSurahs()}catch(e){list.textContent=tr("error")}}
+function renderSurahs(){const list=document.getElementById("surahList");list.innerHTML="";surahs.forEach(s=>{const b=document.createElement("button");b.className="surah";b.innerHTML='<span><b>'+s.number+'. '+s.name+'</b><br><small class="muted">'+s.englishName+' · '+s.numberOfAyahs+' آية</small></span><span>'+s.revelationType+'</span>';b.onclick=()=>loadSurah(s.number);list.appendChild(b)})}
+async function loadSurah(n){const reader=document.getElementById("reader"),list=document.getElementById("surahList"),ayahs=document.getElementById("ayahs"),audio=document.getElementById("quranAudio"),status=document.getElementById("audioStatus");reader.classList.remove("hidden");list.classList.add("hidden");ayahs.innerHTML='<p>'+tr("loading")+'</p>';status.textContent=tr("loading");audio.pause();audio.removeAttribute("src");try{
+const edition=lang==="ar"?"quran-uthmani":lang==="es"?"es.cortes":"fr.hamidullah";
+const [a,b,audioResult]=await Promise.all([
+fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`).then(x=>x.json()),
+lang==="ar"?Promise.resolve(null):fetch(`https://api.alquran.cloud/v1/surah/${n}/${edition}`).then(x=>x.json()),
+fetch(`https://api.quran.com/api/v4/chapter_recitations/7/${n}`).then(x=>x.json())
+]);
+const s=a.data;document.getElementById("surahTitle").textContent=s.name+" · "+s.englishName;
+ayahs.innerHTML=s.ayahs.map((v,i)=>'<article class="ayah"><div class="arabic">'+v.text+' <span class="number">۞ '+v.numberInSurah+'</span></div>'+(b?'<div class="translation">'+b.data.ayahs[i].text+'</div>':'')+'</article>').join("");
+const audioUrl=audioResult.audio_file&&audioResult.audio_file.audio_url;
+if(audioUrl){audio.src=audioUrl;audio.load();status.textContent="Mishary Rashid Alafasy · "+s.englishName;}else{status.textContent="El audio no está disponible para esta sura."}
+}catch(e){ayahs.textContent=tr("error");status.textContent="No se pudo cargar la recitación. Comprueba tu conexión."}}
+function backToSurahs(){document.getElementById("quranAudio").pause();document.getElementById("reader").classList.add("hidden");document.getElementById("surahList").classList.remove("hidden")}
+function renderDuas(){document.getElementById("duaList").innerHTML=duas.map(d=>'<article class="dua"><h4>'+tr(d[0])+'</h4><div class="arabic">'+d[1]+'</div><p>'+(lang==="ar"?d[2]:lang==="es"?d[4]:d[3])+'</p></article>').join("")}
+function renderAdhkar(){document.getElementById("adhkarList").innerHTML=adhkar.map(d=>'<article class="dua"><h4>'+tr(d[0])+'</h4><div class="arabic">'+d[1]+'</div></article>').join("")}
 let count=0;function increment(){count++;document.getElementById("count").textContent=count}function resetCount(){count=0;document.getElementById("count").textContent=0}
-async function getPrayerTimes(){let status=document.getElementById("prayerStatus"),out=document.getElementById("prayerTimes");if(!navigator.geolocation){status.textContent=tr("error");return}status.textContent=tr("loading");navigator.geolocation.getCurrentPosition(async p=>{try{let u=`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=3`;let j=await fetch(u).then(r=>r.json());let x=j.data.timings;status.textContent=j.data.date.readable;out.innerHTML=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k=>'<div class="row" style="padding:8px;border-bottom:1px solid #eee"><span>'+tr(k.toLowerCase())+'</span><b>'+x[k]+'</b></div>').join("")}catch(e){status.textContent=tr("error")}},()=>status.textContent=tr("error"),{enableHighAccuracy:false,timeout:12000})}
-applyLang();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+async function getPrayerTimes(){const status=document.getElementById("prayerStatus"),out=document.getElementById("prayerTimes");if(!navigator.geolocation){status.textContent=tr("error");return}status.textContent=tr("loading");navigator.geolocation.getCurrentPosition(async p=>{try{const u=`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=3`;const j=await fetch(u).then(r=>r.json());const x=j.data.timings;status.textContent=j.data.date.readable;out.innerHTML=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k=>'<div class="row" style="padding:8px;border-bottom:1px solid #eee"><span>'+tr(k.toLowerCase())+'</span><b>'+x[k]+'</b></div>').join("")}catch(e){status.textContent=tr("error")}},()=>status.textContent=tr("error"),{enableHighAccuracy:false,timeout:12000})}
+applyLang();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
