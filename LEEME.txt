@@ -1,0 +1,16 @@
+HADHAM — CORÁN COMPLETO CON RECITACIÓN DE MISHARY RASHID ALAFASY
+
+Contenido:
+- coran-alafasy.html: módulo web con selector de las 114 suras, texto árabe y reproductor de audio.
+- Requiere conexión a Internet: obtiene el texto y el audio desde Quran.com API.
+- No contiene los archivos MP3 ni los datos del Corán dentro del ZIP.
+
+CÓMO AÑADIRLO A TU PWA:
+1. Descarga y descomprime este ZIP.
+2. En tu repositorio de GitHub, abre la carpeta donde está index.html.
+3. Pulsa Add file > Upload files.
+4. Sube coran-alafasy.html y confirma con Commit changes.
+5. Para mostrarlo dentro de la aplicación, tu página principal debe enlazarlo con:
+   <a href="coran-alafasy.html">Leer y escuchar el Corán</a>
+
+Si tu PWA usa una estructura distinta, envíame una captura de los archivos del repositorio y te digo dónde colocarlo.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09251c">
+<title>Hadham · Corán completo</title>
+<style>
+:root{color-scheme:dark;--bg:#081c16;--panel:#102b21;--gold:#d9b66f;--muted:#b8c9c0;--line:#315646}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071a14,#123528);color:#f7f3e9;font-family:system-ui,-apple-system,sans-serif}
+main{max-width:900px;margin:auto;padding:22px 15px 50px}.brand{text-align:center;color:var(--gold);letter-spacing:.18em;font-size:12px}
+h1{text-align:center;font:500 32px Georgia,serif;margin:9px 0 3px}.sub{text-align:center;color:var(--muted);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:16px 0}
+select,input,button{font:inherit;border-radius:11px;padding:12px;border:1px solid var(--line);background:#091f17;color:#fff;min-width:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+button{background:var(--gold);color:#15251b;border:0;font-weight:700;cursor:pointer}
+audio{width:100%;margin-top:12px}#status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px}
+.ayah{border-bottom:1px solid #294b3b;padding:16px 3px}.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:29px;line-height:2;text-align:right;direction:rtl;color:#fff}.num{color:var(--gold);font-size:12px;margin-top:5px}
+#verses{margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:520px){.controls{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body><main>
+<div class="brand">هَدْهَام · HADHAM</div>
+<h1>El Sagrado Corán</h1>
+<div class="sub">114 suras · Recitación de Mishary Rashid Alafasy</div>
+<section class="panel">
+<label for="sura">Elige una sura</label>
+<div class="controls">
+<select id="sura"><option>Cargando suras…</option></select>
+<button id="load">Abrir sura</button>
+</div>
+<audio id="player" controls preload="none"></audio>
+<div id="status" role="status">Preparando el Corán completo…</div>
+</section>
+<section class="panel">
+<div class="note">Texto árabe y audio se cargan desde servicios en línea. Se necesita conexión a Internet. La recitación es de Mishary Rashid Alafasy.</div>
+<div id="verses"></div>
+</section>
+</main>
+<script>
+const API='https://api.quran.com/api/v4';
+const sel=document.getElementById('sura'), player=document.getElementById('player');
+const status=document.getElementById('status'), verses=document.getElementById('verses');
+let chapters=[];
+async function init(){
+ try{
+  const r=await fetch(API+'/chapters?language=es'); if(!r.ok) throw Error('No se pudo obtener la lista');
+  const j=await r.json(); chapters=j.chapters||[];
+  sel.innerHTML='';
+  chapters.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=`${c.id}. ${c.name_simple} · ${c.name_arabic}`;sel.appendChild(o)});
+  status.textContent='Corán listo. Selecciona una sura para leer y escuchar.';
+  if(chapters.length) loadSura();
+ }catch(e){status.textContent='No se pudo conectar. Comprueba Internet y vuelve a cargar la página.';sel.innerHTML='<option value="1">1. Al-Fatiha</option>'}
+}
+async function loadSura(){
+ const id=Number(sel.value||1); verses.innerHTML=''; status.textContent='Cargando texto…';
+ try{
+  const [vr,ar]=await Promise.all([
+   fetch(`${API}/verses/by_chapter/${id}?language=ar&fields=text_uthmani&per_page=300`),
+   fetch(`${API}/chapter_recitations/7/${id}`)
+  ]);
+  if(!vr.ok||!ar.ok) throw Error('Error al cargar');
+  const vj=await vr.json(), aj=await ar.json();
+  const audioUrl=aj.audio_file?.audio_url;
+  if(audioUrl){player.src=audioUrl;player.load()}else{player.removeAttribute('src');status.textContent='No se encontró el audio de esta sura.'}
+  (vj.verses||[]).forEach(v=>{
+   const div=document.createElement('article');div.className='ayah';
+   const a=document.createElement('div');a.className='arabic';a.dir='rtl';a.textContent=v.text_uthmani||'';
+   const n=document.createElement('div');n.className='num';n.textContent=`Aleya ${v.verse_number}`;
+   div.append(a,n);verses.appendChild(div);
+  });
+  const ch=chapters.find(c=>c.id===id);
+  status.textContent=`${ch?.name_simple||'Sura'}: ${vj.verses?.length||0} aleyas. Pulsa reproducir para escuchar.`;
+ }catch(e){status.textContent='No se pudo cargar esta sura. Comprueba la conexión e inténtalo otra vez.'}
+}
+document.getElementById('load').addEventListener('click',loadSura);
+sel.addEventListener('change',loadSura);
+init();
+</script></body></html>

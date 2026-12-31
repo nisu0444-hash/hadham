@@ -1,0 +1,9 @@
+MÓDULO HADHAM – BILAL DARBALI
+
+Sube recitacion-bilal.html a la raíz de tu repositorio GitHub.
+Luego añade en index.html un enlace:
+<a href="recitacion-bilal.html">Recitación del Corán</a>
+
+El módulo muestra las 114 suras y abre la biblioteca externa de Bilal Darbali
+para escuchar las grabaciones disponibles. La fuente consultada indica 68 suras
+en Hafs y 10 en Warsh, no las 114. El audio permanece alojado en la fuente.
