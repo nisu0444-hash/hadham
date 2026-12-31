@@ -106,6 +106,13 @@ function renderAdhkar(){let el=document.getElementById("adhkarList");el.innerHTM
 let count=0;function increment(){count++;document.getElementById("count").textContent=count}function resetCount(){count=0;document.getElementById("count").textContent=0}
 async function getPrayerTimes(){let status=document.getElementById("prayerStatus"),out=document.getElementById("prayerTimes");if(!navigator.geolocation){status.textContent=tr("error");return}status.textContent=tr("loading");navigator.geolocation.getCurrentPosition(async p=>{try{let u=`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=3`;let j=await fetch(u).then(r=>r.json());let x=j.data.timings;status.textContent=j.data.date.readable;out.innerHTML=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k=>'<div class="row" style="padding:8px;border-bottom:1px solid #eee"><span>'+tr(k.toLowerCase())+'</span><b>'+x[k]+'</b></div>').join("")}catch(e){status.textContent=tr("error")}},()=>status.textContent=tr("error"),{enableHighAccuracy:false,timeout:12000})}
 applyLang();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));<section id="quran-audio" style="padding:20px;text-align:center">
+  <h2>📖 Recitación del Corán</h2>
+  <p>Escucha el Corán con Mishary Alafasy</p>
+  <audio controls preload="none" style="width:100%">
+    <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
+  </audio>
+  <p>Surat Al-Fatiha</p>
+</section>
 </script>
 </body></html>
